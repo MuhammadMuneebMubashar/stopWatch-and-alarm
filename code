@@ -5,6 +5,8 @@ def ranged_input(statement , ranges = (0 , 1)):
          if x <= ranges[1] and x >= ranges[0] : return x
          else: print("Please consider range ⚠️")
       except : print("Please enter numbers only ⚠️ !")
+
+
 def time_input(x = 0 , y = 0 , z = 0 , seconds = True):
    hours = ranged_input("Please enter hours 🕔" , ranges = (x , 24))
    minutes = ranged_input("Please enter minutes 🕔" , ranges = (y , 59))
@@ -12,31 +14,45 @@ def time_input(x = 0 , y = 0 , z = 0 , seconds = True):
       sec = ranged_input("Please enter seconds 🕔" , ranges = (z , 59))
       return hours , minutes , sec
    return hours , minutes
+
+
 def display_time_format(hours , minutes = 0 , sec = 0):
    return f"{hours:02d}:{minutes:02d}:{sec:02d}"
+
+
 def present_time():
    from datetime import datetime
    now = datetime.now()
    return now.hour , now.minute , now.second
+
+
 def alert_msg(statement):
      import winsound
      for i in range(3):
         winsound.Beep(1000, 2000)  
      input("\n🛎️🛎️🛎️🛎️🛎️🛎️ !\n Press Any key to stop ⭕\n")
      print(statement)
+
+
 def time_lst(t):
    t =  t.split(":")
    if len(t) < 3 : t.append("00")
    return t
+
+
 def total_sec(t):
    t = time_lst(t)
    return (int(t[0]) * 3600) + (int(t[1]) * 60) + int(t[2])
+
+
 def sec_to_time(total_sec):
    hours = total_sec // 3600
    total_sec -= hours * 3600
    minutes = total_sec // 60
    total_sec -= minutes * 60
    return hours , minutes , total_sec  
+
+
 def stopWatch():
      print("⏱️ STOP WATCH")
      hours , minutes , sec = time_input()
@@ -55,6 +71,8 @@ def stopWatch():
          minutes -= 1
         else:break
      alert_msg("STOPWATCH STOPPED ✅")
+
+
 def alarm():
    import time
    presHour , presMinute , presSec  = present_time()
@@ -73,6 +91,8 @@ def alarm():
          return
       presHour , presMinute , presSec  = present_time()
       time.sleep(1)
+
+
 def menue():
    while True:
      try :
@@ -81,6 +101,8 @@ def menue():
         else: print("Please consider option range !")
      except : 
         print("Enter only numbers !")
+
+
 def main():
    while True:
       choice = menue()
@@ -89,4 +111,7 @@ def main():
       else: 
          print("Thank you 🥳🎈")
          return
-main()
+
+         
+if __name__ == "__main__":
+   main()
